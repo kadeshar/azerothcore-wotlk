@@ -211,7 +211,6 @@ enum EVENTS
     EVENT_BOMB_BOT_CHASE                            = 29,
     EVENT_BOMB_BOT_RELOCATE                         = 30,
     EVENT_SUMMON_ASSAULT_BOT                        = 40,
-    EVENT_SUMMON_JUNK_BOT                           = 41,
 
     // Hard mode:
     EVENT_COMPUTER_SAY_INITIATED                    = 60,
@@ -1320,7 +1319,6 @@ struct npc_ulduar_vx001 : public ScriptedAI
                     _events.ScheduleEvent(EVENT_REINSTALL_ROCKETS, 3s);
                     _events.ScheduleEvent(EVENT_SPELL_ROCKET_STRIKE, 16s);
                     _events.ScheduleEvent(EVENT_HAND_PULSE, 1ms);
-                    _events.ScheduleEvent(EVENT_SPELL_SPINNING_UP, 30s);
                     if (Creature* c = GetMimiron())
                         if (c->AI()->GetData(1))
                             _events.ScheduleEvent(EVENT_FROST_BOMB, 1s);
@@ -1611,7 +1609,6 @@ struct npc_ulduar_aerial_command_unit : public ScriptedAI
                     _events.Reset();
                     _events.ScheduleEvent(EVENT_SUMMON_BOMB_BOT, 15s);
                     _events.ScheduleEvent(EVENT_SUMMON_ASSAULT_BOT, 1s);
-                    _events.ScheduleEvent(EVENT_SUMMON_JUNK_BOT, 10s);
                     if (Creature* c = GetMimiron())
                         if (c->AI()->GetData(1))
                             _events.ScheduleEvent(EVENT_SUMMON_EMERGENCY_FIRE_BOTS, 0ms);
@@ -1741,12 +1738,6 @@ struct npc_ulduar_aerial_command_unit : public ScriptedAI
                     if (Creature* trigger = me->SummonCreature(NPC_BOT_SUMMON_TRIGGER, *pad, TEMPSUMMON_TIMED_DESPAWN, 15000))
                         trigger->AI()->DoAction(2);
                 _events.Repeat(30s);
-                break;
-            case EVENT_SUMMON_JUNK_BOT:
-                if (GameObject* pad = me->FindNearestGameObject(RAND(194741, 194744, 194747), 200.0f))
-                    if (Creature* trigger = me->SummonCreature(NPC_BOT_SUMMON_TRIGGER, *pad, TEMPSUMMON_TIMED_DESPAWN, 15000))
-                        trigger->AI()->DoAction(1);
-                _events.Repeat(10s);
                 break;
             case EVENT_SUMMON_EMERGENCY_FIRE_BOTS:
                 {
